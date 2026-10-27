@@ -40,32 +40,136 @@ Use the trained model to predict  for a new input value .
 
 ## PROGRAM
 
-### Name:
+### Name:ANURANJAN B
 
-### Register Number:
+### Register Number:21225040025
 
-```python
+```
+
+
 class Model(nn.Module):
     def __init__(self, in_features, out_features):
         super().__init__()
         #Include your code here
 
+python
+
+class Model(nn.Module):
+    def __init__(self, in_features, out_features):
+        super().__init__()
+        import torch
+import torch.nn as nn
+import numpy as np
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+torch.manual_seed(71)
+X = torch.linspace(1, 50, 50).reshape(-1, 1)
+e = torch.randint(-8, 9, (50, 1), dtype=torch.float)
+y = 2 * X + 1 + e
+
+plt.scatter(X, y)
+plt.xlabel('x')
+plt.ylabel('y')
+plt.title('Generated Dataset')
+plt.show()
+
+class Model(nn.Module):
+    def __init__(self, in_features, out_features):
+        super().__init__()
+        self.linear = nn.Linear(in_features, out_features)
+
+    def forward(self, x):
+        return self.linear(x)
+
+torch.manual_seed(59)
+model = Model(1, 1)
+criterion = nn.MSELoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=0.001)
+
+epochs = 50
+losses = []
+
+for epoch in range(epochs):
+    y_pred = model(X)
+    loss = criterion(y_pred, y)
+
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    losses.append(loss.item())
+
+    print(f"Epoch {epoch+1}: Loss={loss.item():.4f}, "
+          f"Weight={model.linear.weight.item():.4f}, "
+          f"Bias={model.linear.bias.item():.4f}")
+
+plt.plot(range(1, epochs+1), losses)
+plt.xlabel('Epoch')
+plt.ylabel('MSE Loss')
+plt.title('Training Loss vs Epoch')
+plt.show()
+
+x_line = np.linspace(0, 50, 50)
+current_weight = model.linear.weight.item()
+current_bias = model.linear.bias.item()
+y_line = current_weight * x_line + current_bias
+
+plt.scatter(X, y, label='Original Data')
+plt.plot(x_line, y_line, 'r', label='Best Fit Line')
+plt.xlabel('x')
+plt.ylabel('y')
+plt.legend()
+plt.show()
+
+new_input = torch.tensor([[60.0]])
+prediction = model(new_input)
+
+print("\nSample Input:", new_input.item())
+print("Predicted Output:", prediction.item())
+
 
 
 # Initialize the Model, Loss Function, and Optimizer
+
+torch.manual_seed(59)
+model = Model(1, 1)
+criterion = nn.MSELoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=0.001)
+
+# Initialize the Model, Loss Function, and Optimizer
+
 
 ```
 
 ### Dataset Information
 Include screenshot of the generated data
 
+
+<img width="882" height="307" alt="Screenshot 2026-10-27 135234" src="https://github.com/user-attachments/assets/6afad912-5ed9-4d84-878f-6cd15f4c6f8f" />
+
+
 ### OUTPUT
 Training Loss Vs Iteration Plot
+
+
+<img width="580" height="455" alt="image" src="https://github.com/user-attachments/assets/869f5aa1-a773-4b81-8bb1-500cb679f8b1" />
+
 Best Fit line plot
+
+<img width="571" height="455" alt="image" src="https://github.com/user-attachments/assets/38e7d9a5-332b-475a-9e2b-9657445c057c" />
+
+
 Include your plot here
+
+<img width="571" height="455" alt="image" src="https://github.com/user-attachments/assets/2f2f5b08-d1ec-4849-bf62-8e9194c5d7db" />
+
 
 ### New Sample Data Prediction
 Include your sample input and output here
+
+<img width="882" height="307" alt="Screenshot 2026-10-27 135234" src="https://github.com/user-attachments/assets/6afad912-5ed9-4d84-878f-6cd15f4c6f8f" />
+
 
 ## RESULT
 Thus, a neural network regression model was successfully developed and trained using PyTorch.
